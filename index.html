@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyon Era Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .table-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: bold;
+            color: #fff;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+
+        .image-display {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 80%;
+            max-height: 80%;
+        }
+
+        .image-display img {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 10px;
+            filter: saturate(1) hue-rotate(0deg);
+            transition: all 2s ease;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px currentColor; }
+            50% { box-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+            100% { box-shadow: 0 0 5px currentColor; }
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+
+        .voice-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .voice-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .voice-btn:hover {
+            background: #ff5252;
+        }
+
+        .voice-btn.active {
+            background: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Era ng Relasyon at Pagpipilian</h1>
+
+        <!-- Monogamy Era Table -->
+        <div class="table-container">
+            <h2>Monogamy Era</h2>
+            <table id="monogamy-table">
+                <thead>
+                    <tr>
+                        <th>Pangalan</th>
+                        <th>Razon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-image="https://picsum.photos/seed/monogamy1/600/400.jpg" data-text="Ang tradisyonal na monogamy ay nagbibigay ng seguridad at tiwala sa relasyon." data-color="#ff6b6b">
+                        <td>Seguridad</td>
+                        <td>Nagbibigay ng tiwala at katatagan</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/monogamy2/600/400.jpg" data-text="Nagbibigay ito ng malinaw na hangganan sa mga aspeto ng relasyon." data-color="#4ecdc4">
+                        <td>Kalinawan</td>
+                        <td>Malinaw na hangganan at ekspektasyon</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/monogamy3/600/400.jpg" data-text="Ang pagiging eksklusibo ay nagpapahintulot ng mas malalim na koneksyon." data-color="#45b7d8">
+                        <td>Intimacy</td>
+                        <td>Mas malalim na emosyonal na koneksyon</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bigamy Era Table -->
+        <div class="table-container">
+            <h2>Bigamy Era</h2>
+            <table id="bigamy-table">
+                <thead>
+                    <tr>
+                        <th>Pangalan</th>
+                        <th>Razon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-image="https://picsum.photos/seed/bigamy1/600/400.jpg" data-text="Sa ilalim ng batas, ang bigamy ay ilegal at maaaring humantong sa legal na problema." data-color="#96ceb4">
+                        <td>Legal Issues</td>
+                        <td>Ilegal sa karamihan ng mga bansa</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/bigamy2/600/400.jpg" data-text="Ang pagkakaroon ng dalawang kasal ay maaaring manghihimasok sa tiwala at katotohanan." data-color="#feca57">
+                        <td>Tiwala</td>
+                        <td>Potensyal na pagkasira ng tiwala</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/bigamy3/600/400.jpg" data-text="Ang komplikadong sitwasyon ay maaaring magdulot ng emosyonal na pagkabigo." data-color="#ff9ff3">
+                        <td>Emotional Complexity</td>
+                        <td>Mas komplikadong emosyonal na estado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Ex Era Table -->
+        <div class="table-container">
+            <h2>Ex Era</h2>
+            <table id="ex-table">
+                <thead>
+                    <tr>
+                        <th>Pangalan</th>
+                        <th>Razon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-image="https://picsum.photos/seed/ex1/600/400.jpg" data-text="Ang mga dating relasyon ay maaaring maging dahilan ng emosyonal na sugat." data-color="#54a0ff">
+                        <td>Emotional Baggage</td>
+                        <td>Potensyal na emosyonal na sugat</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/ex2/600/400.jpg" data-text="Minsan ay nakakasama ang mga ex sa presenteng relasyon." data-color="#5f27cd">
+                        <td>Comparison</td>
+                        <td>Pagkukumpara sa dating partner</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/ex3/600/400.jpg" data-text="Ang pagiging nasa "ex era" ay maaaring magpahina ng tiwala sa bagong relasyon." data-color="#00d2d3">
+                        <td>Trust Issues</td>
+                        <td>Potensyal na mga isyu sa tiwala</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Open Relationship vs Closed Relationship Table -->
+        <div class="table-container">
+            <h2>Open Relationship vs Closed Relationship</h2>
+            <table id="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Closed Relationship</th>
+                        <th>Open Relationship</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-image="https://picsum.photos/seed/closed1/600/400.jpg" data-text="Ang sariling espasyo at oras ay limitado sa isa lamang tao." data-color="#ee5a24">
+                        <td>Personal Space</td>
+                        <td>Limitado sa isa lamang tao</td>
+                        <td>Mas malawak na personal na espasyo</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/open1/600/400.jpg" data-text="Nagbibigay ito ng mas malawak na oportunidad para sa personal na paglago." data-color="#0652dd">
+                        <td>Growth Opportunities</td>
+                        <td>Limitado sa konteksto ng relasyon</td>
+                        <td>Mas malawak na pag-unlad</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/communication1/600/400.jpg" data-text="Ang bukas na komunikasyon ay kritikal para sa tagumpay ng open relationship." data-color="#ff6348">
+                        <td>Communication</td>
+                        <td>Tradisyonal na komunikasyon</td>
+                        <td>Bukas at transparente</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/trust1/600/400.jpg" data-text="Ang tiwala ay dapat mas malaki at mas malinaw sa open relationship." data-color="#2ed573">
+                        <td>Trust Level</td>
+                        <td>Base sa eksklusibidad</td>
+                        <td>Base sa pagmamahal at respeto</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/freedom1/600/400.jpg" data-text="Ang kalayaan upang makipagrelasyon sa iba ay isang pangunahing benepisyo." data-color="#ffa502">
+                        <td>Freedom</td>
+                        <td>Limitado sa isa lamang tao</td>
+                        <td>Mas malaking kalayaan</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/emotion1/600/400.jpg" data-text="Ang pag-aalaga ng damdamin ng maraming tao ay maaaring mas kumplikado." data-color="#3742fa">
+                        <td>Emotional Management</td>
+                        <td>Fokus sa isa lamang tao</td>
+                        <td>Mas kumplikadong emosyonal na pamamahala</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/social1/600/400.jpg" data-text="Ang social acceptance ay karaniwang mas mataas para sa closed relationship." data-color="#70a1ff">
+                        <td>Social Acceptance</td>
+                        <td>Mataas na social acceptance</td>
+                        <td>Mas mababang social acceptance</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/time1/600/400.jpg" data-text="Ang pag-aalaga ng maraming relasyon ay nangangailangan ng mas maraming oras at enerhiya." data-color="#5352ed">
+                        <td>Time Commitment</td>
+                        <td>Fokus sa isa lamang tao</td>
+                        <td>Mas malaking oras at enerhiya</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/jealousy1/600/400.jpg" data-text="Ang pagkontrol sa pagkainggit ay kritikal sa open relationship." data-color="#ff4757">
+                        <td>Jealousy Management</td>
+                        <td>Karaniwang mas mababa</td>
+                        <td>Mas mataas at mas kumplikado</td>
+                    </tr>
+                    <tr data-image="https://picsum.photos/seed/happiness1/600/400.jpg" data-text="Ang personal na kaligayahan at pag-unlad ay maaaring mas mataas sa open relationship." data-color="#2ed573">
+                        <td>Personal Fulfillment</td>
+                        <td>Base sa relasyon lamang</td>
+                        <td>Mas malawak na pag-unlad at kaligayahan</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Image Display Modal -->
+    <div class="overlay" id="overlay"></div>
+    <div class="image-display" id="image-display">
+        <button class="close-btn" id="close-btn">&times;</button>
+        <img id="displayed-image" src="" alt="">
+        <p id="image-text"></p>
+    </div>
+
+    <!-- Voice Controls -->
+    <div class="voice-controls">
+        <button class="voice-btn" id="voice-toggle">Play Voice</button>
+        <button class="voice-btn" id="stop-voice">Stop Voice</button>
+    </div>
+
+    <script>
+        // Audio context for voice synthesis
+        let audioContext;
+        let speechSynthesis = window.speechSynthesis;
+
+        // Initialize audio context
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Text-to-speech function
+        function speakText(text) {
+            if (speechSynthesis && !speechSynthesis.speaking) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                speechSynthesis.speak(utterance);
+                return true;
+            }
+            return false;
+        }
+
+        // Stop speaking
+        function stopSpeaking() {
+            if (speechSynthesis && speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+        }
+
+        // Apply visual effects
+        function applyVisualEffects(color) {
+            const overlay = document.getElementById('overlay');
+            const imageDisplay = document.getElementById('image-display');
+            
+            // Show overlay and image
+            overlay.style.display = 'block';
+            imageDisplay.style.display = 'block';
+            
+            // Apply glow effect
+            imageDisplay.classList.add('glow-effect');
+            imageDisplay.style.borderColor = color;
+            
+            // Change image hue/saturation
+            const img = document.getElementById('displayed-image');
+            setTimeout(() => {
+                img.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(1.5)`;
+            }, 100);
+            
+            // Remove glow after 2 seconds
+            setTimeout(() => {
+                imageDisplay.classList.remove('glow-effect');
+            }, 2000);
+        }
+
+        // Event listeners for table rows
+        document.querySelectorAll('tr[data-image]').forEach(row => {
+            row.addEventListener('click', function() {
+                const imageUrl = this.getAttribute('data-image');
+                const text = this.getAttribute('data-text');
+                const color = this.getAttribute('data-color');
+                
+                // Set image and text
+                document.getElementById('displayed-image').src = imageUrl;
+                document.getElementById('image-text').textContent = text;
+                
+                // Apply visual effects
+                applyVisualEffects(color);
+                
+                // Speak the text
+                speakText(text);
+            });
+        });
+
+        // Close button event
+        document.getElementById('close-btn').addEventListener('click', function() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('image-display').style.display = 'none';
+            stopSpeaking();
+        });
+
+        // Voice control buttons
+        document.getElementById('voice-toggle').addEventListener('click', function() {
+            const text = document.getElementById('image-text').textContent;
+            if (text) {
+                speakText(text);
+                this.classList.add('active');
+                setTimeout(() => this.classList.remove('active'), 1000);
+            }
+        });
+
+        document.getElementById('stop-voice').addEventListener('click', function() {
+            stopSpeaking();
+            this.classList.add('active');
+            setTimeout(() => this.classList.remove('active'), 1000);
+        });
+
+        // Initialize audio on first user interaction
+        document.addEventListener('click', initAudio, { once: true });
+    </script>
+</body>
+</html>
